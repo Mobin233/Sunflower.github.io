@@ -1,0 +1,272 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="pragma" content="no-cache">
+  <meta http-equiv="cache-control" content="no-cache">
+  <meta http-equiv="expires" content="0">
+  
+  <title>记一次Fiddler使用以及避坑指南 | Hexo</title>
+  <meta name="author" content="John Doe">
+  
+  <meta name="description" content="Fiddler 的使用先说说 Fiddler 的使用吧下载:可以前往官网下载:https://www.telerik.com/download/fiddler安装很简单，选择你安装的路径就行了">
+  
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+  <meta property="og:title" content="记一次Fiddler使用以及避坑指南"/>
+  <meta property="og:site_name" content="Hexo"/>
+
+  
+    <meta property="og:image" content=""/>
+  
+
+  
+  
+    <link href="/favicon.png" rel="icon">
+  
+  
+  <link rel="stylesheet" href="/css/bootstrap.min.css" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/font-awesome.css" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/style.css" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/responsive.css" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/google-fonts.css" media="screen" type="text/css">
+  <!--[if lt IE 9]><script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script><![endif]-->
+
+  <script src="/js/jquery-2.0.3.min.js"></script>
+
+  <!-- analytics -->
+  
+
+
+<meta name="generator" content="Hexo 8.0.0"></head>
+
+ <body>  
+  <nav id="main-nav" class="navbar navbar-inverse navbar-fixed-top" role="navigation">
+    <div class="container">
+      <button type="button" class="navbar-header navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+		<span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+	  <a class="navbar-brand" href="/">Hexo</a>
+      <div class="collapse navbar-collapse nav-menu">
+		<ul class="nav navbar-nav">
+		  
+		  <li>
+			<a href="/archives" title="All the articles.">
+			  <i class=""></i>Archives
+			</a>
+		  </li>
+		  
+		  <li>
+			<a href="/categories" title="All the categories.">
+			  <i class=""></i>Categories
+			</a>
+		  </li>
+		  
+		  <li>
+			<a href="/tags" title="All the tags.">
+			  <i class=""></i>Tags
+			</a>
+		  </li>
+		  
+		  <li>
+			<a href="/about" title="About me.">
+			  <i class=""></i>About
+			</a>
+		  </li>
+		  
+		  <li>
+			<a href="/atom.xml" title="Subscribe me.">
+			  <i class=""></i>RSS
+			</a>
+		  </li>
+		  
+		</ul>
+      </div>
+    </div> <!-- container -->
+</nav>
+<div class="clearfix"></div>
+
+  <div class="container">
+  	<div class="content">
+    	 
+
+
+	
+		<div class="page-header">
+			<h1> 记一次Fiddler使用以及避坑指南</h1>
+		</div>
+	
+
+
+
+<div class="row post">
+	<!-- cols -->
+	
+	<div id="top_meta"></div>
+	<div class="col-md-9">
+	
+
+	<!-- content -->
+	<div class="mypage">		
+	  		
+
+	  <h1 id="Fiddler-的使用"><a href="#Fiddler-的使用" class="headerlink" title="Fiddler 的使用"></a>Fiddler 的使用</h1><p>先说说 Fiddler 的使用吧<br>下载:<br>可以前往官网下载:<a target="_blank" rel="noopener" href="https://www.telerik.com/download/fiddler">https://www.telerik.com/download/fiddler</a><br>安装很简单，选择你安装的路径就行了</p>
+<span id="more"></span>
+
+<h2 id="车机代理"><a href="#车机代理" class="headerlink" title="车机代理"></a>车机代理</h2><p>将 Fiddler 的 FiddlerRoot.cer 转为 .0 格式：<br>openssl x509 -inform DER -in FiddlerRoot.cer -out 269953fb.0</p>
+<p>1️⃣ 获取 root 权限和修改系统分区<br>adb root<br>adb remount<br>adb shell mount -o rw,remount &#x2F;system</p>
+<p>✅ 这几条命令是为了让你能把证书文件推送到 &#x2F;system&#x2F;etc&#x2F;security&#x2F;cacerts。</p>
+<p>2️⃣ 推送证书文件</p>
+<p>假设你的证书文件是 269953fb.0：</p>
+<p>adb push C:\Users\snli\Desktop\269953fb.0 &#x2F;system&#x2F;etc&#x2F;security&#x2F;cacerts<br>adb shell chmod 664 &#x2F;system&#x2F;etc&#x2F;security&#x2F;cacerts&#x2F;269953fb.0</p>
+<p>权限说明：664 &#x3D; 所有者读写，组和其他读</p>
+<p>证书文件名需要是哈希值加 .0，这是 Android 系统识别证书的标准格式</p>
+<p>3️⃣ 重启车机让证书生效<br>adb reboot</p>
+<p>这一步必须，否则 HTTPS 根证书不会被系统识别。</p>
+<p>4️⃣ 设置 Fiddler 全局代理</p>
+<p>假设电脑 IP 是 10.41.153.33，端口是 8888：</p>
+<p>adb shell settings put global http_proxy 10.41.153.33:8888<br>adb reboot</p>
+<p>注意：</p>
+<p>IP 必须是电脑在车机热点网络下的实际 IP，可以用 ipconfig 查看无线适配器下的 IPv4 地址。</p>
+<p>如果之前设置过代理，一定要先 adb shell settings delete global http_proxy 清除</p>
+<h2 id="检查车机是否真的设置了代理"><a href="#检查车机是否真的设置了代理" class="headerlink" title="检查车机是否真的设置了代理"></a>检查车机是否真的设置了代理</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">adb shell settings get global http_proxy</span><br></pre></td></tr></table></figure>
+
+<p>如果返回空或者 0 说明代理没生效</p>
+<h1 id="避坑"><a href="#避坑" class="headerlink" title="避坑"></a>避坑</h1><p>按照教程给手机成功连接后，在某次再次连接的时候，设备一直没有网络，这也导致我抓包失败了<br>于是一步步的排查原因<br>1、运行指令</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">netstat -ano | findstr 8888</span><br></pre></td></tr></table></figure>
+
+<p>正常应该会显示类似的指令</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">TCP    0.0.0.0:8888     0.0.0.0:0     LISTENING</span><br></pre></td></tr></table></figure>
+
+<p>2、fidder 中的设置<br>Tools<br>→ Options<br>→ Connections<br>☑ Allow remote computers to connect<br>Port: 8888<br>注意：改完后要重启 fidder</p>
+<p>3、Windows 防火墙 100% 要放行 8888</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">adb shell curl -x 192.168.137.1:8888 http://www.baidu.com</span><br></pre></td></tr></table></figure>
+
+<p>如果返回 HTML → 全局代理才安全设置<br>如果还是卡死 → 说明防火墙 &#x2F; Fiddler 配置还有问题<br>我是在这步发现问题的，于是使用管理员身份运行命令提示符</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">netsh advfirewall <span class="built_in">set</span> allprofiles state off</span><br></pre></td></tr></table></figure>
+
+<p>这个时候把电脑防火墙关了后就能成功代理了</p>
+<p>4、用“电脑自己”连自己代理（排除 Fiddler 本身问题）</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl -x 127.0.0.1:8888 http://www.baidu.com</span><br></pre></td></tr></table></figure>
+	  
+	</div>
+
+	<div>
+  	<center>
+	<div class="pagination">
+
+    
+    
+    <a href="/2026/02/16/selenium小记/" type="button" class="btn btn-default"><i
+                class="fa fa-arrow-circle-o-left"></i> Prev</a>
+    
+
+    <a href="/" type="button" class="btn btn-default"><i class="fa fa-home"></i>Home</a>
+    
+    <a href="/2025/11/19/uds/" type="button" class="btn btn-default ">Next<i
+                class="fa fa-arrow-circle-o-right"></i></a>
+    
+
+    
+</div>
+
+    </center>
+	</div>
+	
+	<!-- comment -->
+	
+<section id="comment">
+    <h2 class="title">Comments</h2>
+
+    
+</section>
+
+
+	</div> <!-- col-md-9/col-md-12 -->
+		
+	
+	<div id="side_meta">
+		<div class="col-md-3" id="post_meta"> 
+
+	<!-- date -->
+	
+	<div class="meta-widget">
+	<i class="fa fa-clock-o"></i>
+	2026-01-13 
+	</div>
+	
+
+	<!-- categories -->
+    
+
+	<!-- tags -->
+		
+
+	<!-- toc -->
+	<div class="meta-widget">
+	
+	</div>
+	
+    <hr>
+	
+</div><!-- col-md-3 -->
+
+	</div>
+		
+
+</div><!-- row -->
+
+
+
+	</div>
+  </div>
+  <div class="container-narrow">
+  <footer> <p>
+  &copy; 2026 John Doe
+  
+      with help from <a href="http://hexo.io/" target="_blank">Hexo</a>,<a target="_blank" rel="noopener" href="http://github.com/wzpan/hexo-theme-freemind/">Freemind</a>,<a href="http://getbootstrap.com/" target="_blank">Twitter Bootstrap</a> and <a href="http://getbootstrap.com/" target="_blank">BOOTSTRA.386</a>. 
+     <br> Theme by <a target="_blank" rel="noopener" href="http://github.com/wzpan/hexo-theme-freemind/">Freemind.386</a>.    
+</p>
+ </footer>
+</div> <!-- container-narrow -->
+  
+
+
+  
+<a id="gotop" href="#">   
+  <span>⬆︎TOP</span>
+</a>
+
+<script src="/js/jquery.imagesloaded.min.js"></script>
+<script src="/js/gallery.js"></script>
+<script src="/js/bootstrap.min.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/search.js"></script> 
+
+
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.css" media="screen" type="text/css">
+<script src="/fancybox/jquery.fancybox.pack.js"></script>
+<script type="text/javascript">
+(function($){
+  $('.fancybox').fancybox();
+})(jQuery);
+</script>
+
+
+
+   <script type="text/javascript">      
+     var search_path = "search.xml";
+	 if (search_path.length == 0) {
+	 	search_path = "search.xml";
+	 }
+	 var path = "/" + search_path;
+     searchFunc(path, 'local-search-input', 'local-search-result');
+   </script>
+
+</body>
+   </html>
