@@ -119,21 +119,24 @@
 <span id="more"></span>
 
 <h2 id="车机代理"><a href="#车机代理" class="headerlink" title="车机代理"></a>车机代理</h2><p>将 Fiddler 的 FiddlerRoot.cer 转为 .0 格式：<br>openssl x509 -inform DER -in FiddlerRoot.cer -out 269953fb.0</p>
-<p>1️⃣ 获取 root 权限和修改系统分区<br>adb root<br>adb remount<br>adb shell mount -o rw,remount &#x2F;system</p>
-<p>✅ 这几条命令是为了让你能把证书文件推送到 &#x2F;system&#x2F;etc&#x2F;security&#x2F;cacerts。</p>
-<p>2️⃣ 推送证书文件</p>
-<p>假设你的证书文件是 269953fb.0：</p>
-<p>adb push C:\Users\snli\Desktop\269953fb.0 &#x2F;system&#x2F;etc&#x2F;security&#x2F;cacerts<br>adb shell chmod 664 &#x2F;system&#x2F;etc&#x2F;security&#x2F;cacerts&#x2F;269953fb.0</p>
+<h3 id="一、获取-root-权限和修改系统分区"><a href="#一、获取-root-权限和修改系统分区" class="headerlink" title="一、获取 root 权限和修改系统分区"></a>一、获取 root 权限和修改系统分区</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">adb root</span><br><span class="line">adb remount</span><br><span class="line">adb shell mount -o rw,remount /system</span><br></pre></td></tr></table></figure>
+
+<p>这几条命令是为了让你能把证书文件推送到 &#x2F;system&#x2F;etc&#x2F;security&#x2F;cacerts。</p>
+<h3 id="二、推送证书文件"><a href="#二、推送证书文件" class="headerlink" title="二、推送证书文件"></a>二、推送证书文件</h3><p>假设你的证书文件是 269953fb.0：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">adb push C:\Users\snli\Desktop\269953fb.0 /system/etc/security/cacerts</span><br><span class="line">adb shell <span class="built_in">chmod</span> 664 /system/etc/security/cacerts/269953fb.0</span><br></pre></td></tr></table></figure>
+
 <p>权限说明：664 &#x3D; 所有者读写，组和其他读</p>
 <p>证书文件名需要是哈希值加 .0，这是 Android 系统识别证书的标准格式</p>
-<p>3️⃣ 重启车机让证书生效<br>adb reboot</p>
+<h3 id="三、重启车机让证书生效"><a href="#三、重启车机让证书生效" class="headerlink" title="三、重启车机让证书生效"></a>三、重启车机让证书生效</h3><p>adb reboot</p>
 <p>这一步必须，否则 HTTPS 根证书不会被系统识别。</p>
-<p>4️⃣ 设置 Fiddler 全局代理</p>
-<p>假设电脑 IP 是 10.41.153.33，端口是 8888：</p>
-<p>adb shell settings put global http_proxy 10.41.153.33:8888<br>adb reboot</p>
+<h3 id="四、设置-Fiddler-全局代理"><a href="#四、设置-Fiddler-全局代理" class="headerlink" title="四、设置 Fiddler 全局代理"></a>四、设置 Fiddler 全局代理</h3><p>假设电脑 IP 是 10.41.153.33，端口是 8888：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">adb shell settings put global http_proxy 10.41.153.33:8888</span><br><span class="line">adb reboot</span><br></pre></td></tr></table></figure>
+
 <p>注意：</p>
 <p>IP 必须是电脑在车机热点网络下的实际 IP，可以用 ipconfig 查看无线适配器下的 IPv4 地址。</p>
-<p>如果之前设置过代理，一定要先 adb shell settings delete global http_proxy 清除</p>
+<p>如果之前设置过代理，一定要先</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">adb shell settings delete global http_proxy 清除</span><br></pre></td></tr></table></figure>
+
 <h2 id="检查车机是否真的设置了代理"><a href="#检查车机是否真的设置了代理" class="headerlink" title="检查车机是否真的设置了代理"></a>检查车机是否真的设置了代理</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">adb shell settings get global http_proxy</span><br></pre></td></tr></table></figure>
 
 <p>如果返回空或者 0 说明代理没生效</p>
@@ -162,8 +165,7 @@
 
     
     
-    <a href="/2026/02/16/selenium小记/" type="button" class="btn btn-default"><i
-                class="fa fa-arrow-circle-o-left"></i> Prev</a>
+    <a type="button" class="btn btn-default disabled"><i class="fa fa-arrow-circle-o-left"></i>Prev</a>
     
 
     <a href="/" type="button" class="btn btn-default"><i class="fa fa-home"></i>Home</a>

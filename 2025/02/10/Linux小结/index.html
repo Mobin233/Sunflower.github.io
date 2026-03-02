@@ -6,19 +6,18 @@
   <meta http-equiv="cache-control" content="no-cache">
   <meta http-equiv="expires" content="0">
   
-  <title>selenium小记 | Hexo</title>
+  <title>Linux小结 | Hexo</title>
   <meta name="author" content="John Doe">
   
-  <meta name="description" content="安装安装selenium
-1pip install selenium
-
-页面配置Chorme
-1234567from selenium import webdriverwd = webdriver.Chrome() # 指定 Chrome 浏览器，会自动下载驱动wd.get(&amp;#x27;https:">
+  <meta name="description" content="常用shell命令1、目录信息查看命令lsls -a 显示目录所有文件及文件夹，包括隐藏文件，比如以.开头的2、目录切换命令cd
+3、当前路径显示命令pwd
+4、系统信息查看命令uname
+5、清理屏幕命令clear">
   
   
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 
-  <meta property="og:title" content="selenium小记"/>
+  <meta property="og:title" content="Linux小结"/>
   <meta property="og:site_name" content="Hexo"/>
 
   
@@ -102,7 +101,7 @@
 
 	
 		<div class="page-header">
-			<h1> selenium小记</h1>
+			<h1> Linux小结</h1>
 		</div>
 	
 
@@ -119,11 +118,37 @@
 	<div class="mypage">		
 	  		
 
-	  <h1 id="安装"><a href="#安装" class="headerlink" title="安装"></a>安装</h1><p>安装selenium</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install selenium</span><br></pre></td></tr></table></figure>
+	  <h1 id="常用shell命令"><a href="#常用shell命令" class="headerlink" title="常用shell命令"></a>常用shell命令</h1><p>1、目录信息查看命令ls<br>ls -a 显示目录所有文件及文件夹，包括隐藏文件，比如以.开头的<br>2、目录切换命令cd</p>
+<p>3、当前路径显示命令pwd</p>
+<p>4、系统信息查看命令uname</p>
+<p>5、清理屏幕命令clear</p>
+<span id="more"></span>
 
-<p>页面配置Chorme</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">from selenium import webdriver</span><br><span class="line"></span><br><span class="line">wd = webdriver.Chrome() <span class="comment"># 指定 Chrome 浏览器，会自动下载驱动</span></span><br><span class="line"></span><br><span class="line">wd.get(<span class="string">&#x27;https://cn.bing.com/&#x27;</span>)</span><br><span class="line"></span><br><span class="line">input(<span class="string">&#x27;按回车退出&#x27;</span>)</span><br></pre></td></tr></table></figure>
+<p>6、显示文件内容命令cat</p>
+<p>7、切换用户身份命令sudo</p>
+<p>8、文件拷贝命令cp</p>
+<p>9、切换用户命令su</p>
+<p>10、移动文件命令mv</p>
+<p>11、创建文件夹命令mkdir</p>
+<p>12、创建文件命令touch</p>
+<p>13、删除命令rm</p>
+<p>14、目录删除命令rmdir</p>
+<p>15、显示网络配置信息命令ifconfig</p>
+<p>16、重启命令reboot</p>
+<p>17、关机命令poweroff</p>
+<p>18、系统帮助命令man</p>
+<p>19、数据同步写入磁盘命令sync</p>
+<p>20、查找文件命令find</p>
+<p>21、查找内容命令grep</p>
+<p>22、文件夹大小查看命令du</p>
+<p>23、磁盘空间检查命令df</p>
+<p>24、使用gedit打开某个文件命令gedit</p>
+<p>25、当前的系统进程查看命令ps</p>
+<p>26、进程实时运行状态查看命令top</p>
+<p>27、文件类型查看命令file</p>
+<h1 id="文件系统结构"><a href="#文件系统结构" class="headerlink" title="文件系统结构"></a>文件系统结构</h1><h2 id="一、根目录“-”"><a href="#一、根目录“-”" class="headerlink" title="一、根目录“&#x2F;”"></a>一、根目录“&#x2F;”</h2><p>Linux下“&#x2F;”就是根目录，所有的目录都是由根目录衍生出来的</p>
+<h2 id="二、Ubuntu文件系统结构"><a href="#二、Ubuntu文件系统结构" class="headerlink" title="二、Ubuntu文件系统结构"></a>二、Ubuntu文件系统结构</h2><p>&#x2F;bin 存放二进制可执行文件，这些命令在单用户模式下也能够使用。可以被root和一般的账号使用<br>&#x2F;boot Ubuntu内核和启动文件，比如vmlinuz-xxx。gurb引导装载程序<br>&#x2F;dev 设备驱动文件<br>&#x2F;etc 存放一些系统配置文件，比如用户账号和密码文件，各种服务的起始地址<br>&#x2F;home 系统默认的用户主文件夹，一般创建用户账户的时候，默认的用户主文件夹都会放到此目录下<br>&#x2F;lib 存放库文件<br>&#x2F;media 此目录下放置可插拔设备，比如SD卡，或者U盘就是挂载到这个目录中<br>&#x2F;mnt 用户可使用的挂载点，如果要挂载一些额外的设备，那么就可以挂载到此处<br>&#x2F;opt 可选的文件和程序存放目录，给第三方软件放置的目录<br>&#x2F;root root用户目录，也就是系统管理员目录<br>&#x2F;sbin 和&#x2F;bin类似，也是存放一些二进制可执行文件。sbin下面的一般是系统开机过程中所需要的命令<br>&#x2F;srv 服务相关目录。比如网络服务<br>&#x2F;sys 记录内核信息，虚拟文件系统<br>&#x2F;tmp 临时目录<br>&#x2F;var 存放一些变化的文件，比如日志文件<br>&#x2F;usr usr不是user的缩写，而是UNIX Software Resource的缩写，存放于系统用户有关的文件，会占用很大的存储空间！<br>&#x2F;proc 虚拟文件系统，数据放置到内存中，存放系统运行信息</p>
+<h2 id="三、绝对路径和相对路径"><a href="#三、绝对路径和相对路径" class="headerlink" title="三、绝对路径和相对路径"></a>三、绝对路径和相对路径</h2><p>绝对路径：从根目录“&#x2F;”算起的路径。<br>相对路径：相对于目前路径的文件名写法，比如.&#x2F;home&#x2F;zzk。不是以“&#x2F;”开头的就行。<br>“.”代表当前路径，也可以 用“.&#x2F;”表示<br>“..”代表上一层目录，也可以用“..&#x2F;”表示</p>
 	  
 	</div>
 
@@ -133,13 +158,13 @@
 
     
     
-    <a type="button" class="btn btn-default disabled"><i class="fa fa-arrow-circle-o-left"></i>Prev</a>
+    <a href="/2025/02/16/selenium小记/" type="button" class="btn btn-default"><i
+                class="fa fa-arrow-circle-o-left"></i> Prev</a>
     
 
     <a href="/" type="button" class="btn btn-default"><i class="fa fa-home"></i>Home</a>
     
-    <a href="/2026/01/13/fidder的使用/" type="button" class="btn btn-default ">Next<i
-                class="fa fa-arrow-circle-o-right"></i></a>
+    <a type="button" class="btn btn-default disabled">Next<i class="fa fa-arrow-circle-o-right"></i></a>
     
 
     
@@ -167,7 +192,7 @@
 	
 	<div class="meta-widget">
 	<i class="fa fa-clock-o"></i>
-	2026-02-16 
+	2025-02-10 
 	</div>
 	
 
